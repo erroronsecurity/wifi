@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+
+# Install wifi tools
+
+
+set -e
+DEBIAN_FRONTEND=noninteractive
+
+
+main() {
+    if [ -f packages ]; then
+        echo 'Install: Package list found!'
+
+        while read package; do
+            echo "Install: Installing $package..."
+
+            apt install -y $package &&
+            echo
+
+        done < packages
+    fi
+}
+
+
+main
